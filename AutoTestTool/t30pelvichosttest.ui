@@ -1,0 +1,854 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>T30PelvicHostTest</class>
+ <widget class="QWidget" name="T30PelvicHostTest">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1100</width>
+    <height>720</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>T30盆底主机上位机</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout_main">
+   <property name="spacing">
+    <number>8</number>
+   </property>
+   <property name="leftMargin">
+    <number>0</number>
+   </property>
+   <property name="topMargin">
+    <number>0</number>
+   </property>
+   <property name="rightMargin">
+    <number>0</number>
+   </property>
+   <property name="bottomMargin">
+    <number>8</number>
+   </property>
+   <item>
+    <widget class="QWidget" name="titleBar" native="true">
+     <property name="minimumSize">
+      <size>
+       <width>0</width>
+       <height>45</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>16777215</width>
+       <height>45</height>
+      </size>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background-color: rgb(0, 170, 255);</string>
+     </property>
+     <layout class="QHBoxLayout" name="horizontalLayout_title">
+      <property name="leftMargin">
+       <number>12</number>
+      </property>
+      <property name="topMargin">
+       <number>4</number>
+      </property>
+      <property name="rightMargin">
+       <number>8</number>
+      </property>
+      <property name="bottomMargin">
+       <number>4</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="titleLabel">
+        <property name="font">
+         <font>
+          <family>微软雅黑</family>
+          <pointsize>16</pointsize>
+         </font>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: white; background: transparent;</string>
+        </property>
+        <property name="text">
+         <string>T30盆底主机上位机</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="horizontalSpacer_title">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>40</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="MyPushButton" name="minimumBtn">
+        <property name="minimumSize">
+         <size>
+          <width>40</width>
+          <height>23</height>
+         </size>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="MyPushButton" name="closeBtn">
+        <property name="minimumSize">
+         <size>
+          <width>40</width>
+          <height>23</height>
+         </size>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout_content">
+     <property name="leftMargin">
+      <number>12</number>
+     </property>
+     <property name="rightMargin">
+      <number>12</number>
+     </property>
+     <item>
+      <widget class="QScrollArea" name="scrollArea_left">
+       <property name="widgetResizable">
+        <bool>true</bool>
+       </property>
+       <property name="horizontalScrollBarPolicy">
+        <enum>Qt::ScrollBarAlwaysOff</enum>
+       </property>
+       <property name="frameShape">
+        <enum>QFrame::NoFrame</enum>
+       </property>
+       <widget class="QWidget" name="scrollAreaWidgetContents_left">
+        <layout class="QVBoxLayout" name="verticalLayout_left">
+         <property name="spacing">
+          <number>8</number>
+         </property>
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <item>
+          <widget class="QGroupBox" name="group_ble">
+           <property name="title">
+            <string>蓝牙连接</string>
+           </property>
+           <layout class="QVBoxLayout" name="verticalLayout_ble">
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_ble_btns">
+              <item>
+               <widget class="QPushButton" name="finddev_pushButton">
+                <property name="text">
+                 <string>扫描设备</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="disdev_pushButton">
+                <property name="text">
+                 <string>断开连接</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QComboBox" name="comboBox">
+              <property name="editable">
+               <bool>false</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_conn">
+              <item>
+               <widget class="QLabel" name="label_connTitle">
+                <property name="text">
+                 <string>连接状态:</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="label_connState">
+                <property name="text">
+                 <string>未连接</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="horizontalSpacer_conn">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>40</width>
+                  <height>20</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_proto">
+              <item>
+               <widget class="QLabel" name="label_sendProto">
+                <property name="text">
+                 <string>发送协议</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QComboBox" name="comboBox_sendProtocol">
+                <item>
+                 <property name="text">
+                  <string>T30</string>
+                 </property>
+                </item>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="label_recvProto">
+                <property name="text">
+                 <string>接收协议</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QComboBox" name="comboBox_recvProtocol">
+                <item>
+                 <property name="text">
+                  <string>T30</string>
+                 </property>
+                </item>
+               </widget>
+              </item>
+              <item>
+               <widget class="QCheckBox" name="checkBox_heartbeat">
+                <property name="text">
+                 <string>开启心跳(1s)</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="horizontalSpacer_proto">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>40</width>
+                  <height>20</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QGroupBox" name="group_status">
+           <property name="title">
+            <string>设备状态</string>
+           </property>
+           <layout class="QFormLayout" name="formLayout_status">
+            <item row="0" column="0">
+             <widget class="QLabel" name="label_snTitle">
+              <property name="text">
+               <string>序列号:</string>
+              </property>
+             </widget>
+            </item>
+            <item row="0" column="1">
+             <widget class="QLabel" name="label_sn">
+              <property name="text">
+               <string>--</string>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="0">
+             <widget class="QLabel" name="label_fwTitle">
+              <property name="text">
+               <string>固件版本:</string>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="1">
+             <widget class="QLabel" name="label_fwVersion">
+              <property name="text">
+               <string>--</string>
+              </property>
+             </widget>
+            </item>
+            <item row="2" column="0">
+             <widget class="QLabel" name="label_batteryTitle">
+              <property name="text">
+               <string>电量:</string>
+              </property>
+             </widget>
+            </item>
+            <item row="2" column="1">
+             <widget class="QLabel" name="label_battery">
+              <property name="text">
+               <string>-- %</string>
+              </property>
+             </widget>
+            </item>
+            <item row="3" column="0">
+             <widget class="QLabel" name="label_chargeTitle">
+              <property name="text">
+               <string>充电状态:</string>
+              </property>
+             </widget>
+            </item>
+            <item row="3" column="1">
+             <widget class="QLabel" name="label_chargeState">
+              <property name="text">
+               <string>未知</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QTabWidget" name="tabWidget_main">
+           <property name="currentIndex">
+            <number>0</number>
+           </property>
+           <widget class="QWidget" name="tab_basic">
+            <attribute name="title">
+             <string>基础功能</string>
+            </attribute>
+            <layout class="QVBoxLayout" name="verticalLayout_tab_basic">
+             <item>
+              <widget class="QScrollArea" name="scrollArea_basic">
+               <property name="widgetResizable">
+                <bool>true</bool>
+               </property>
+               <property name="frameShape">
+                <enum>QFrame::NoFrame</enum>
+               </property>
+               <widget class="QWidget" name="scrollAreaWidgetContents_basic">
+                <layout class="QVBoxLayout" name="verticalLayout_basicTests">
+                <item>
+                 <widget class="QPushButton" name="btn_readFwVersion">
+                  <property name="minimumSize">
+                   <size>
+                    <width>0</width>
+                    <height>32</height>
+                   </size>
+                  </property>
+                  <property name="text">
+                   <string>读取固件版本</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QGroupBox" name="group_ble_eep">
+                  <property name="title">
+                   <string>蓝牙板EEPROM</string>
+                  </property>
+                  <layout class="QGridLayout" name="gridLayout_ble_eep">
+                   <item row="0" column="0">
+                    <widget class="QLabel" name="label_dectype">
+                     <property name="text">
+                      <string>型号</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="0" column="1">
+                    <widget class="QComboBox" name="dectype_comboBox"/>
+                   </item>
+                   <item row="0" column="2" colspan="2">
+                    <widget class="QComboBox" name="devwrite_comboBox">
+                     <item>
+                      <property name="text">
+                       <string>写入设备信息</string>
+                      </property>
+                     </item>
+                     <item>
+                      <property name="text">
+                       <string>写入设备激活日期</string>
+                      </property>
+                     </item>
+                    </widget>
+                   </item>
+                   <item row="1" column="0">
+                    <widget class="QLabel" name="label_year">
+                     <property name="text">
+                      <string>年份</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="1" column="1">
+                    <widget class="QLineEdit" name="devyear_lineEdit">
+                     <property name="text">
+                      <string>25</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="1" column="2" colspan="2">
+                    <widget class="QComboBox" name="devblockread_comboBox">
+                     <item>
+                      <property name="text">
+                       <string>读取蓝牙EEP第0块信息</string>
+                      </property>
+                     </item>
+                     <item>
+                      <property name="text">
+                       <string>读取设备激活日期</string>
+                      </property>
+                     </item>
+                     <item>
+                      <property name="text">
+                       <string>读取寿命百分比</string>
+                      </property>
+                     </item>
+                    </widget>
+                   </item>
+                   <item row="2" column="0">
+                    <widget class="QLabel" name="label_month">
+                     <property name="text">
+                      <string>月份</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="2" column="1">
+                    <widget class="QLineEdit" name="devmonth_lineEdit">
+                     <property name="text">
+                      <string>4</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="2" column="2" colspan="2">
+                    <widget class="QComboBox" name="bleblockreadshow_comboBox"/>
+                   </item>
+                   <item row="3" column="0">
+                    <widget class="QLabel" name="label_num">
+                     <property name="text">
+                      <string>序列号</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="3" column="1">
+                    <widget class="QLineEdit" name="devnum_lineEdit">
+                     <property name="text">
+                      <string>66666</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="3" column="2">
+                    <widget class="QLabel" name="label_date">
+                     <property name="text">
+                      <string>激活日期</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="3" column="3">
+                    <widget class="QLineEdit" name="date_lineEdit">
+                     <property name="text">
+                      <string>4</string>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QGroupBox" name="group_ota">
+                  <property name="title">
+                   <string>OTA升级</string>
+                  </property>
+                  <layout class="QVBoxLayout" name="verticalLayout_ota">
+                   <item>
+                    <widget class="QPushButton" name="pushButton_switchhex">
+                     <property name="text">
+                      <string>选择hex文件路径</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QLineEdit" name="lineEdit_hexPath">
+                     <property name="readOnly">
+                      <bool>true</bool>
+                     </property>
+                     <property name="placeholderText">
+                      <string>未选择hex文件</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QPushButton" name="pushButton_ota_ble">
+                     <property name="text">
+                      <string>升级蓝牙MCU</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QPushButton" name="pushButton_ota_mcu1">
+                     <property name="text">
+                      <string>升级MCU1</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QPushButton" name="pushButton_ota_mcu2">
+                     <property name="text">
+                      <string>升级MCU2</string>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </widget>
+                </item>
+                <item>
+                 <spacer name="verticalSpacer_basic">
+                  <property name="orientation">
+                   <enum>Qt::Vertical</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                   <size>
+                    <width>20</width>
+                    <height>40</height>
+                   </size>
+                  </property>
+                 </spacer>
+                </item>
+               </layout>
+               </widget>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+           <widget class="QWidget" name="tab_sample">
+            <attribute name="title">
+             <string>采集功能</string>
+            </attribute>
+            <layout class="QVBoxLayout" name="verticalLayout_tab_sample">
+             <item>
+              <widget class="QScrollArea" name="scrollArea_sample">
+               <property name="widgetResizable">
+                <bool>true</bool>
+               </property>
+               <property name="frameShape">
+                <enum>QFrame::NoFrame</enum>
+               </property>
+               <widget class="QWidget" name="scrollAreaWidgetContents_sample">
+                <layout class="QVBoxLayout" name="verticalLayout_sampleTests">
+             <item>
+              <widget class="QGroupBox" name="group_emg">
+               <property name="title">
+                <string>肌电采集(RMS/频率)</string>
+               </property>
+               <layout class="QGridLayout" name="gridLayout_emg">
+                <item row="0" column="0" colspan="2">
+                 <widget class="QPushButton" name="btn_emgSampleToggle">
+                  <property name="minimumSize">
+                   <size>
+                    <width>0</width>
+                    <height>36</height>
+                   </size>
+                  </property>
+                  <property name="text">
+                   <string>采集开始</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="0">
+                 <widget class="QLabel" name="label_emgRmsTitle">
+                  <property name="text">
+                   <string>RMS(uV):</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="1">
+                 <widget class="QLabel" name="label_emgRmsValue">
+                  <property name="text">
+                   <string>--</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="2" column="0">
+                 <widget class="QLabel" name="label_emgFreqTitle">
+                  <property name="text">
+                   <string>频率(Hz):</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="2" column="1">
+                 <widget class="QLabel" name="label_emgFreqValue">
+                  <property name="text">
+                   <string>--</string>
+                  </property>
+                 </widget>
+                </item>
+
+                <item row="4" column="0" colspan="2">
+                 <widget class="QCustomPlot" name="emg_rms_plot" native="true">
+                  <property name="minimumSize">
+                   <size>
+                    <width>0</width>
+                    <height>220</height>
+                   </size>
+                  </property>
+                 </widget>
+                </item>
+                <item row="3" column="0" colspan="2">
+                 <widget class="QLabel" name="label_emgHint">
+                  <property name="wordWrap">
+                   <bool>true</bool>
+                  </property>
+                  <property name="text">
+                   <string>收到16点ADC(0x11)后上位机计算RMS与频率</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </item>
+             </layout>
+               </widget>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+           <widget class="QWidget" name="tab_stim">
+            <attribute name="title">
+             <string>电刺激功能</string>
+            </attribute>
+            <layout class="QVBoxLayout" name="verticalLayout_tab_stim">
+             <item>
+              <widget class="QScrollArea" name="scrollArea_stim">
+               <property name="widgetResizable">
+                <bool>true</bool>
+               </property>
+               <property name="frameShape">
+                <enum>QFrame::NoFrame</enum>
+               </property>
+               <widget class="QWidget" name="scrollAreaWidgetContents_stim">
+                <layout class="QVBoxLayout" name="verticalLayout_stimTests">
+             <item>
+              <widget class="QGroupBox" name="group_motor">
+               <property name="title">
+                <string>电机PWM设置</string>
+               </property>
+               <layout class="QGridLayout" name="gridLayout_motor">
+                <item row="0" column="0">
+                 <widget class="QLabel" name="label_motorFreqTitle">
+                  <property name="text">
+                   <string>频率(kHz):</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="0" column="1">
+                 <widget class="QSlider" name="horizontalSlider_motorFreq">
+                  <property name="minimum">
+                   <number>1</number>
+                  </property>
+                  <property name="maximum">
+                   <number>100</number>
+                  </property>
+                  <property name="value">
+                   <number>20</number>
+                  </property>
+                  <property name="orientation">
+                   <enum>Qt::Horizontal</enum>
+                  </property>
+                 </widget>
+                </item>
+                <item row="0" column="2">
+                 <widget class="QSpinBox" name="spinBox_motorFreq">
+                  <property name="minimum">
+                   <number>1</number>
+                  </property>
+                  <property name="maximum">
+                   <number>100</number>
+                  </property>
+                  <property name="value">
+                   <number>20</number>
+                  </property>
+                  <property name="suffix">
+                   <string> kHz</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="0" column="3">
+                 <widget class="QPushButton" name="btn_sendMotorFreq">
+                  <property name="minimumSize">
+                   <size>
+                    <width>0</width>
+                    <height>32</height>
+                   </size>
+                  </property>
+                  <property name="text">
+                   <string>发送频率</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="0">
+                 <widget class="QLabel" name="label_motorDutyTitle">
+                  <property name="text">
+                   <string>占空比(%):</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="1">
+                 <widget class="QSlider" name="horizontalSlider_motorDuty">
+                  <property name="minimum">
+                   <number>0</number>
+                  </property>
+                  <property name="maximum">
+                   <number>100</number>
+                  </property>
+                  <property name="value">
+                   <number>50</number>
+                  </property>
+                  <property name="orientation">
+                   <enum>Qt::Horizontal</enum>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="2">
+                 <widget class="QSpinBox" name="spinBox_motorDuty">
+                  <property name="minimum">
+                   <number>0</number>
+                  </property>
+                  <property name="maximum">
+                   <number>100</number>
+                  </property>
+                  <property name="value">
+                   <number>50</number>
+                  </property>
+                  <property name="suffix">
+                   <string> %</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="3">
+                 <widget class="QPushButton" name="btn_sendMotorDuty">
+                  <property name="minimumSize">
+                   <size>
+                    <width>0</width>
+                    <height>32</height>
+                   </size>
+                  </property>
+                  <property name="text">
+                   <string>发送占空比</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="2" column="0" colspan="4">
+                 <widget class="QLabel" name="label_motorHint">
+                  <property name="wordWrap">
+                   <bool>true</bool>
+                  </property>
+                  <property name="text">
+                   <string>0x80设置电机频率(4字节Hz大端)，0x81设置占空比(4字节大端,0-100)</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </item>
+                </layout>
+               </widget>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </widget>
+     </item>
+     <item>
+      <widget class="QGroupBox" name="group_log">
+       <property name="title">
+        <string>运行日志</string>
+       </property>
+       <layout class="QVBoxLayout" name="verticalLayout_log">
+        <item>
+         <widget class="QTextEdit" name="textEdit_log">
+          <property name="readOnly">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_log_btn">
+          <item>
+           <spacer name="horizontalSpacer_log">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_clearLog">
+            <property name="text">
+             <string>清空日志</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>MyPushButton</class>
+   <extends>QPushButton</extends>
+   <header>MyPushButton.h</header>
+  </customwidget>
+
+  <customwidget>
+   <class>QCustomPlot</class>
+   <extends>QWidget</extends>
+   <header location="global">SystemService/qcustomplot.h</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,26 @@
+﻿#ifndef COMMON_TYPE_H
+#define COMMON_TYPE_H
+
+
+
+
+
+#define MINIMIZE_FONT_ICON QChar(0xF2D1)
+#define MAXIMIZE_FONT_ICON QChar(0xF2D0)
+// #define CLOSE_FONT_ICON QChar(0xF2D4)
+// #define CLOSE_FONT_ICON QChar(0xf0e3)
+
+#define CLOSE_FONT_ICON QChar(0xF00D)
+#define BACKWARD_FONT_ICON QChar(0xF04A)
+#define RESTORE_FONT_ICON QChar(0xF2D2)
+#define CONNECT_FONT_ICON QChar(0xf0c1)
+#define DISCONNECT_FONT_ICON QChar(0xf127)
+#define CONFIG_FONT_ICON QChar(0xf013)
+
+
+
+
+
+
+
+#endif // COMMON_TYPE_H

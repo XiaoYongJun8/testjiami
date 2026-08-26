@@ -1,0 +1,15 @@
+<RCC>
+    <qresource prefix="/image">
+        <file>image/false.png</file>
+        <file>image/icons8-home-50.png</file>
+        <file>image/Loading.gif</file>
+        <file>image/loading2.gif</file>
+        <file>image/true.png</file>
+        <file>image/wait.gif</file>
+        <file>image/wrightin.png</file>
+        <file>image/wrightinFont.png</file>
+        <file>image/loginimage.png</file>
+        <file>image/appicon.ico</file>
+        <file>image/hsq.png</file>
+    </qresource>
+</RCC>
